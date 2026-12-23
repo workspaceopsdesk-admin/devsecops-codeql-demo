@@ -5,8 +5,7 @@ app = Flask(__name__)
 
 def find_user(conn: sqlite3.Connection, username: str):
   cur = conn.cursor()
-  query = "SELECT id, username FROM users WHERE username = '" + username + "'"
-  cur.execute(query)
+  cur.execute("SELECT id, username FROM users WHERE username = ?", (username,))
   return cur.fetchall()
 
 @app.route("/user")
